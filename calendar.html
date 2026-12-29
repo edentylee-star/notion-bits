@@ -106,18 +106,6 @@
       color: var(--text-main);
     }
 
-    .cloud-heart {
-      width: 58px;
-      height: 44px;
-      margin: 4px auto 2px;
-      animation: float 3.6s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-
     .greeting {
       font-family: 'Quicksand', sans-serif;
       font-size: 0.82rem;
@@ -333,19 +321,6 @@
       </div>
 
       <div>
-        <!-- Tiny pastel cloud & heart SVG -->
-        <svg class="cloud-heart" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Heart -->
-          <path d="M40 31C40 31 20 19 20 9.5C20 4.5 24 1 28.5 1C32 1 35 3 36.5 5.5C38 3 41 1 44.5 1C49 1 53 4.5 53 9.5C53 19 40 31 40 31Z" fill="#f8b7cc" opacity="0.75"/>
-          <!-- Cloud -->
-          <path d="M22 49H58C64.0751 49 69 44.0751 69 38C69 32.3627 64.7565 27.7169 59.2886 27.0749C57.9325 21.3095 52.7573 17 46.5 17C40.7832 17 35.9154 20.5982 34.0411 25.6476C32.8114 25.2286 31.4919 25 30.119 25C23.9781 25 19 29.9781 19 36.119C19 36.4478 19.0143 36.7733 19.0422 37.0945C14.5131 38.0758 11 42.1045 11 46.9C11 48.0598 11.9402 49 13.1 49H22Z" fill="#ffffff" stroke="#8cbbe6" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Cute eyes & blush -->
-          <circle cx="34" cy="37" r="2" fill="#7eb6e6"/>
-          <circle cx="48" cy="37" r="2" fill="#7eb6e6"/>
-          <ellipse cx="30" cy="41" rx="2.8" ry="1.6" fill="#f8b7cc" opacity="0.8"/>
-          <ellipse cx="52" cy="41" rx="2.8" ry="1.6" fill="#f8b7cc" opacity="0.8"/>
-        </svg>
-
         <div class="greeting" id="greeting">good evening</div>
         <div class="time-display">
           <span id="hours">12</span><span class="colon">:</span><span id="minutes">00</span>
