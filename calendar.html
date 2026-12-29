@@ -51,6 +51,8 @@
       align-items: stretch;
       max-width: 720px;
       width: 100%;
+      transform: scale(0.72);
+      transform-origin: center;
     }
 
     .card {
@@ -115,7 +117,67 @@
       height: 10px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--lavender) 0%, var(--pink-soft) 50%, var(--blue-soft) 100%);
-      margin-top: 18px;
+      margin-top: 14px;
+    }
+
+    .weather-box {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-main);
+    }
+
+    .weather-main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .weather-desc {
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .weather-sub {
+      margin-top: 2px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .weather-week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--blue);
+    }
+
+    .weather-day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      line-height: 1.15;
+    }
+
+    .weather-day-icon {
+      font-size: 0.92rem;
+      line-height: 1;
+    }
+
+    .weather-day-hi {
+      font-weight: 600;
+      color: var(--text-main);
     }
 
     .tagline {
@@ -268,9 +330,19 @@
         <div class="date-display" id="fullDate">tuesday, december 29</div>
       </div>
 
+      <div class="weather-box" id="weatherBox" aria-live="polite">
+        <div class="weather-main">
+          <span id="weatherIcon">⋯</span>
+          <span id="weatherTemp">--°</span>
+          <span class="weather-desc" id="weatherDesc">loading weather…</span>
+        </div>
+        <div class="weather-sub" id="weatherSub">pymble</div>
+        <div class="weather-week" id="weatherWeek"></div>
+      </div>
+
       <div>
         <div class="pastel-bar"></div>
-        <div class="tagline">another day another slay</div>
+        <div class="tagline">let's get this bread!</div>
       </div>
     </section>
 
@@ -334,6 +406,87 @@
 
     updateClock();
     setInterval(updateClock, 1000);
+
+    // ── WEATHER LOGIC (Pymble, NSW) ──
+    const weatherIconEl = document.getElementById('weatherIcon');
+    const weatherTempEl = document.getElementById('weatherTemp');
+    const weatherDescEl = document.getElementById('weatherDesc');
+    const weatherSubEl = document.getElementById('weatherSub');
+    const weatherWeekEl = document.getElementById('weatherWeek');
+
+    const WEATHER_CODES = {
+      0: ['☀', 'clear'],
+      1: ['🌤', 'mostly clear'],
+      2: ['⛅', 'partly cloudy'],
+      3: ['☁', 'overcast'],
+      45: ['🌫', 'foggy'],
+      48: ['🌫', 'foggy'],
+      51: ['🌦', 'light drizzle'],
+      53: ['🌦', 'drizzle'],
+      55: ['🌧', 'heavy drizzle'],
+      61: ['🌧', 'light rain'],
+      63: ['🌧', 'rain'],
+      65: ['🌧', 'heavy rain'],
+      71: ['🌨', 'light snow'],
+      73: ['🌨', 'snow'],
+      75: ['🌨', 'heavy snow'],
+      80: ['🌦', 'light showers'],
+      81: ['🌧', 'showers'],
+      82: ['🌧', 'heavy showers'],
+      95: ['⛈', 'thunderstorm'],
+      96: ['⛈', 'storm & hail'],
+      99: ['⛈', 'storm & hail']
+    };
+
+    async function loadWeather() {
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=-33.745&longitude=151.142&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Australia%2FSydney&forecast_days=8';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Weather fetch failed');
+        const data = await res.json();
+
+        const temp = Math.round(data.current.temperature_2m);
+        const code = data.current.weather_code;
+        const [icon, desc] = WEATHER_CODES[code] || ['🌤', 'mild'];
+        const hi = Math.round(data.daily.temperature_2m_max[0]);
+        const lo = Math.round(data.daily.temperature_2m_min[0]);
+        const rain = data.daily.precipitation_probability_max[0];
+
+        weatherIconEl.textContent = icon;
+        weatherTempEl.textContent = `${temp}°c`;
+        weatherDescEl.textContent = desc;
+        weatherSubEl.textContent = `pymble · h ${hi}° l ${lo}° · ${rain ?? 0}% rain`;
+
+        weatherWeekEl.innerHTML = '';
+        for (let i = 1; i < data.daily.time.length; i++) {
+          const d = new Date(data.daily.time[i] + 'T00:00:00');
+          const dayName = d.toLocaleDateString('en-US', { weekday: 'short' }).toLowerCase();
+          const [dIcon, dDesc] = WEATHER_CODES[data.daily.weather_code[i]] || ['🌤', 'mild'];
+          const dHi = Math.round(data.daily.temperature_2m_max[i]);
+          const dLo = Math.round(data.daily.temperature_2m_min[i]);
+
+          const el = document.createElement('div');
+          el.className = 'weather-day';
+          el.title = `${dayName}: ${dDesc}, ${dHi}°/${dLo}°`;
+          el.innerHTML = `
+            <span>${dayName}</span>
+            <span class="weather-day-icon">${dIcon}</span>
+            <span class="weather-day-hi">${dHi}°</span>
+            <span>${dLo}°</span>
+          `;
+          weatherWeekEl.appendChild(el);
+        }
+      } catch (err) {
+        weatherIconEl.textContent = '☁';
+        weatherTempEl.textContent = '--°';
+        weatherDescEl.textContent = 'weather unavailable';
+        weatherSubEl.textContent = 'pymble';
+        weatherWeekEl.innerHTML = '';
+      }
+    }
+
+    loadWeather();
+    setInterval(loadWeather, 30 * 60 * 1000);
 
     // ── CALENDAR LOGIC ──
     const calMonthEl = document.getElementById('calMonth');
