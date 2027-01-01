@@ -467,7 +467,10 @@
         endpoint.searchParams.set('year', year);
         endpoint.searchParams.set('month', month);
         endpoint.searchParams.set('all', '1');
-        const res = await fetch(endpoint.toString());
+        const res = await fetch(endpoint.toString(), {
+          redirect: 'follow',
+          credentials: 'omit'
+        });
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
         }
