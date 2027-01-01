@@ -407,7 +407,7 @@
   <script>
     // Optional: paste your Apps Script Web App URL here before hosting on GitHub Pages.
     // (If left blank, you can paste it via the ⚙ button inside the widget.)
-    const DEFAULT_SCRIPT_URL = '';
+    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxy5Z9ypE2ccElOFSp_KQzPAphe1J-ojBYK1t6SV9V72fC0_vOz_nnleLhhZqR2HwIF/exec';
 
     const STORAGE_KEY = 'eden_apps_script_url_v1';
     const CHIP_COLORS = ['sky', 'pink', 'mint', 'peach'];
@@ -464,6 +464,7 @@
         const endpoint = new URL(scriptUrl);
         endpoint.searchParams.set('year', year);
         endpoint.searchParams.set('month', month);
+        endpoint.searchParams.set('all', '1');
         const res = await fetch(endpoint.toString());
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
@@ -481,11 +482,15 @@
           });
         });
 
-        setStatus("synced with eden's dates");
-        document.getElementById('eventCount').textContent = `${items.length} event${items.length === 1 ? '' : 's'}`;
+        setStatus("synced with google calendar");
+        const countEl = document.getElementById('eventCount');
+        countEl.style.color = '';
+        countEl.textContent = `${items.length} event${items.length === 1 ? '' : 's'}`;
       } catch (err) {
         setStatus(`couldn't sync (${err.message}) — check web app url`, true);
-        document.getElementById('eventCount').textContent = '';
+        const countEl = document.getElementById('eventCount');
+        countEl.style.color = '#9e476e';
+        countEl.textContent = `sync error: ${err.message}`;
       }
 
       renderCalendar();
