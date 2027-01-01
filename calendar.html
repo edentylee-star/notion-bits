@@ -414,7 +414,9 @@
 
     function getSavedScriptUrl() {
       try {
-        return localStorage.getItem(STORAGE_KEY) || DEFAULT_SCRIPT_URL;
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && saved.includes('script.googleusercontent.com')) return DEFAULT_SCRIPT_URL;
+        return saved || DEFAULT_SCRIPT_URL;
       } catch (e) {
         return DEFAULT_SCRIPT_URL;
       }
