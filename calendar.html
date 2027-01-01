@@ -332,6 +332,17 @@
       padding: 0 12px 8px;
     }
 
+    .calendar-banner {
+      display: block;
+      margin: 0 auto 8px;
+      max-width: 100%;
+      max-height: 92px;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
     .weekdays {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -569,6 +580,7 @@
 
     <!-- Grid -->
     <div class="calendar-wrap">
+      <img class="calendar-banner" src="cinnamoroll.jpg?v=3" alt="" />
       <div class="weekdays">
         <div>sun</div><div>mon</div><div>tue</div><div>wed</div><div>thu</div><div>fri</div><div>sat</div>
       </div>
@@ -663,9 +675,10 @@
         const allItems = results.flat();
         allItems.forEach(item => {
           if (!upcomingEventsByDate[item.date]) upcomingEventsByDate[item.date] = [];
+          const timeLabel = item.time || (item.startTime && item.endTime ? `${item.startTime}–${item.endTime}` : (item.startTime || ''));
           upcomingEventsByDate[item.date].push({
             title: item.title || '(no title)',
-            time: item.time || ''
+            time: timeLabel
           });
         });
 
