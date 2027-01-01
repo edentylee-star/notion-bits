@@ -34,14 +34,163 @@
       font-family: 'Quicksand', sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
+      padding: 10px 8px;
       display: flex;
       justify-content: center;
+      align-items: flex-start;
+    }
+
+    .layout-wrap {
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .weather-box {
+      flex: 1.15 1 0;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      background: linear-gradient(135deg, #c9d6f5 0%, #e7d4f2 45%, #fde0df 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 14px;
+      box-shadow: 0 8px 24px rgba(180, 162, 208, 0.14);
+      text-align: center;
+      color: var(--text);
+    }
+
+    .upcoming-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.85);
+      text-align: left;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .upcoming-title {
+      font-family: 'Lora', serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5c5368;
+      text-transform: lowercase;
+      margin-bottom: 8px;
+    }
+
+    .upcoming-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .upcoming-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.62);
+      font-size: 0.74rem;
+      color: var(--text);
+    }
+
+    .upcoming-left {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .upcoming-day {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: #6b6178;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .upcoming-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .upcoming-time {
+      font-size: 0.66rem;
+      color: #6b6178;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .upcoming-empty {
+      font-size: 0.74rem;
+      color: #6b6178;
+      font-style: italic;
+      padding: 4px 2px;
+    }
+
+    .weather-main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .weather-desc {
+      font-weight: 500;
+      color: #5c5368;
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    .weather-sub {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: #6b6178;
+    }
+
+    .weather-week {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 2px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.8);
+    }
+
+    .weather-day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.62rem;
+      color: #6b6178;
+      line-height: 1.15;
+    }
+
+    .weather-day-icon {
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .weather-day-hi {
+      font-weight: 600;
+      color: var(--text);
     }
 
     .widget {
-      width: 100%;
-      max-width: 720px;
+      flex: 1 1 0;
+      min-width: 260px;
       background: var(--bg);
       border: 1.5px solid var(--border);
       border-radius: 22px;
@@ -84,24 +233,22 @@
     }
 
     .icon-btn {
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: var(--lavender);
+      border: none;
       color: var(--text);
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
-      transition: all 0.2s ease;
-      backdrop-filter: blur(4px);
+      font-size: 0.8rem;
+      transition: background 0.15s ease;
     }
 
     .icon-btn:hover {
-      background: #ffffff;
-      transform: translateY(-1px);
+      background: var(--lavender-deep);
     }
 
     /* Month Navigation */
@@ -109,30 +256,34 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px 10px;
+      gap: 6px;
+      padding: 12px 12px 8px;
     }
 
     .month-title {
       font-family: 'Lora', serif;
-      font-size: 1.1rem;
+      font-size: 0.98rem;
       font-weight: 500;
       text-transform: lowercase;
       color: var(--text);
+      white-space: nowrap;
     }
 
     .nav-btns {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
     .nav-btn {
       background: var(--lavender);
       border: none;
       color: var(--text);
-      padding: 5px 11px;
+      padding: 4px 8px;
       border-radius: 999px;
       font-family: 'Quicksand', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease;
@@ -159,7 +310,7 @@
 
     /* Calendar Grid */
     .calendar-wrap {
-      padding: 0 18px 18px;
+      padding: 0 14px 12px;
     }
 
     .weekdays {
@@ -167,29 +318,31 @@
       grid-template-columns: repeat(7, minmax(0, 1fr));
       text-align: center;
       font-family: 'Lora', serif;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       text-transform: lowercase;
     }
 
     .days {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
+      gap: 4px;
     }
 
     .day {
       min-width: 0;
-      min-height: 76px;
-      padding: 6px;
-      border-radius: 12px;
+      height: 38px;
+      padding: 3px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: #ffffff;
       cursor: pointer;
       transition: all 0.15s ease;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 3px;
       overflow: hidden;
     }
@@ -218,25 +371,16 @@
       font-size: 0.78rem;
       font-weight: 500;
       color: var(--text);
-      margin-bottom: 2px;
+      line-height: 1;
     }
 
-    .event-chip {
-      font-size: 0.65rem;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      background: var(--sky);
-      color: #2b5468;
+    .event-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #67b9dc;
+      flex-shrink: 0;
     }
-
-    .event-chip.sky { background: var(--sky); color: #2b5468; }
-    .event-chip.pink { background: var(--pink); color: #6e2d50; }
-    .event-chip.mint { background: var(--mint); color: #2b5c47; }
-    .event-chip.peach { background: var(--peach); color: #6e372a; }
 
     /* Selected Day Detail Drawer */
     .day-detail {
@@ -344,24 +488,32 @@
       color: #5b7b8f;
     }
 
-    @media (max-width: 560px) {
-      .day { min-height: 58px; padding: 4px; }
+    @media (max-width: 620px) {
+      .layout-wrap { flex-direction: column; align-items: stretch; }
+      .weather-box, .widget { flex: 1 1 auto; width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="widget">
-    <!-- Header -->
-    <div class="header">
-      <div class="header-left">
-        <h1>calendar</h1>
+  <div class="layout-wrap">
+    <aside class="weather-box" id="weatherBox" aria-label="Pymble weather and upcoming events" aria-live="polite">
+      <div class="weather-main">
+        <span id="weatherIcon">⋯</span>
+        <span id="weatherTemp">--°</span>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="refreshBtn" title="Refresh events">↻</button>
-        <button class="icon-btn" id="settingsBtn" title="Apps Script URL settings">⚙</button>
-      </div>
-    </div>
+      <div class="weather-desc" id="weatherDesc">loading weather…</div>
+      <div class="weather-sub" id="weatherSub">pymble</div>
+      <div class="weather-week" id="weatherWeek"></div>
 
+      <div class="upcoming-wrap">
+        <div class="upcoming-title">next 7 days</div>
+        <div class="upcoming-list" id="upcomingList">
+          <div class="upcoming-empty">loading events…</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="widget">
     <!-- Settings Drawer -->
     <div class="settings-panel" id="settingsPanel">
       <div class="settings-grid">
@@ -380,9 +532,11 @@
     <div class="nav-bar">
       <div class="month-title" id="monthTitle"></div>
       <div class="nav-btns">
-        <button class="nav-btn" id="prevBtn">← prev</button>
+        <button class="nav-btn" id="prevBtn" aria-label="Previous month">‹</button>
         <button class="nav-btn" id="todayBtn">today</button>
-        <button class="nav-btn" id="nextBtn">next →</button>
+        <button class="nav-btn" id="nextBtn" aria-label="Next month">›</button>
+        <button class="icon-btn" id="refreshBtn" title="Refresh events">↻</button>
+        <button class="icon-btn" id="settingsBtn" title="Apps Script URL settings">⚙</button>
       </div>
     </div>
 
@@ -403,6 +557,7 @@
     <div class="day-detail">
       <h3 id="detailTitle">select a day</h3>
       <div class="event-list" id="eventList"></div>
+    </div>
     </div>
   </div>
 
@@ -436,6 +591,7 @@
     let currentDate = new Date();
     let selectedKey = formatKey(new Date());
     let eventsByDate = {};
+    let upcomingEventsByDate = {};
 
     function formatKey(d) {
       const y = d.getFullYear();
@@ -452,6 +608,108 @@
       pill.classList.toggle('error', isError);
     }
 
+    async function fetchMonthJson(year, month) {
+      const endpoint = new URL(scriptUrl);
+      endpoint.searchParams.set('year', year);
+      endpoint.searchParams.set('month', month);
+      endpoint.searchParams.set('all', '1');
+      const res = await fetch(endpoint.toString(), {
+        redirect: 'follow',
+        credentials: 'omit'
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+      return data.events || [];
+    }
+
+    async function fetchUpcomingEvents() {
+      const listEl = document.getElementById('upcomingList');
+      if (!listEl) return;
+      upcomingEventsByDate = {};
+      if (!scriptUrl) {
+        listEl.innerHTML = '<div class="upcoming-empty">no calendar connected</div>';
+        return;
+      }
+
+      try {
+        const start = new Date();
+        start.setHours(0, 0, 0, 0);
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+
+        const monthsToFetch = [[start.getFullYear(), start.getMonth()]];
+        if (end.getMonth() !== start.getMonth() || end.getFullYear() !== start.getFullYear()) {
+          monthsToFetch.push([end.getFullYear(), end.getMonth()]);
+        }
+
+        const results = await Promise.all(monthsToFetch.map(([y, m]) => fetchMonthJson(y, m)));
+        const allItems = results.flat();
+        allItems.forEach(item => {
+          if (!upcomingEventsByDate[item.date]) upcomingEventsByDate[item.date] = [];
+          upcomingEventsByDate[item.date].push({
+            title: item.title || '(no title)',
+            time: item.time || ''
+          });
+        });
+
+        renderUpcomingEvents();
+      } catch (err) {
+        listEl.innerHTML = '<div class="upcoming-empty">could not load upcoming events</div>';
+      }
+    }
+
+    function renderUpcomingEvents() {
+      const listEl = document.getElementById('upcomingList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      const start = new Date();
+      start.setHours(0, 0, 0, 0);
+      let count = 0;
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        const key = formatKey(d);
+        const dayItems = upcomingEventsByDate[key] || [];
+        const dayLabel = i === 0
+          ? 'today'
+          : d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric' }).toLowerCase();
+
+        dayItems.forEach(ev => {
+          count++;
+          const row = document.createElement('div');
+          row.className = 'upcoming-item';
+
+          const left = document.createElement('div');
+          left.className = 'upcoming-left';
+
+          const dayEl = document.createElement('span');
+          dayEl.className = 'upcoming-day';
+          dayEl.textContent = dayLabel;
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'upcoming-name';
+          nameEl.textContent = ev.title;
+
+          const timeEl = document.createElement('span');
+          timeEl.className = 'upcoming-time';
+          timeEl.textContent = ev.time;
+
+          left.appendChild(dayEl);
+          left.appendChild(nameEl);
+          row.appendChild(left);
+          row.appendChild(timeEl);
+          listEl.appendChild(row);
+        });
+      }
+
+      if (!count) {
+        listEl.innerHTML = '<div class="upcoming-empty">no events in the next 7 days</div>';
+      }
+    }
+
     async function fetchEventsForMonth(year, month) {
       eventsByDate = {};
 
@@ -465,21 +723,7 @@
       setStatus("syncing eden's dates...");
 
       try {
-        const endpoint = new URL(scriptUrl);
-        endpoint.searchParams.set('year', year);
-        endpoint.searchParams.set('month', month);
-        endpoint.searchParams.set('all', '1');
-        const res = await fetch(endpoint.toString(), {
-          redirect: 'follow',
-          credentials: 'omit'
-        });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        const data = await res.json();
-        if (data.error) throw new Error(data.error);
-
-        const items = data.events || [];
+        const items = await fetchMonthJson(year, month);
         items.forEach((item, idx) => {
           if (!eventsByDate[item.date]) eventsByDate[item.date] = [];
           eventsByDate[item.date].push({
@@ -549,18 +793,11 @@
         cell.appendChild(num);
 
         const dayEvents = eventsByDate[key] || [];
-        dayEvents.slice(0, 2).forEach(ev => {
-          const chip = document.createElement('div');
-          chip.className = `event-chip ${ev.color}`;
-          chip.textContent = ev.title;
-          cell.appendChild(chip);
-        });
-
-        if (dayEvents.length > 2) {
-          const more = document.createElement('div');
-          more.className = 'event-chip';
-          more.textContent = `+${dayEvents.length - 2} more`;
-          cell.appendChild(more);
+        if (dayEvents.length) {
+          const dot = document.createElement('span');
+          dot.className = 'event-dot';
+          cell.appendChild(dot);
+          cell.title = dayEvents.map(ev => ev.title).join(', ');
         }
 
         cell.addEventListener('click', () => {
@@ -629,6 +866,7 @@
 
     document.getElementById('refreshBtn').addEventListener('click', () => {
       fetchEventsForMonth(currentDate.getFullYear(), currentDate.getMonth());
+      fetchUpcomingEvents();
     });
 
     document.getElementById('settingsBtn').addEventListener('click', () => {
@@ -642,10 +880,90 @@
       saveScriptUrl(scriptUrl);
       document.getElementById('settingsPanel').classList.remove('open');
       fetchEventsForMonth(currentDate.getFullYear(), currentDate.getMonth());
+      fetchUpcomingEvents();
     });
 
+    // ── WEATHER LOGIC (Pymble, NSW) ──
+    const WEATHER_CODES = {
+      0: ['☀', 'clear'],
+      1: ['🌤', 'mostly clear'],
+      2: ['⛅', 'partly cloudy'],
+      3: ['☁', 'overcast'],
+      45: ['🌫', 'foggy'],
+      48: ['🌫', 'foggy'],
+      51: ['🌦', 'light drizzle'],
+      53: ['🌦', 'drizzle'],
+      55: ['🌧', 'heavy drizzle'],
+      61: ['🌧', 'light rain'],
+      63: ['🌧', 'rain'],
+      65: ['🌧', 'heavy rain'],
+      71: ['🌨', 'light snow'],
+      73: ['🌨', 'snow'],
+      75: ['🌨', 'heavy snow'],
+      80: ['🌦', 'light showers'],
+      81: ['🌧', 'showers'],
+      82: ['🌧', 'heavy showers'],
+      95: ['⛈', 'thunderstorm'],
+      96: ['⛈', 'storm & hail'],
+      99: ['⛈', 'storm & hail']
+    };
+
+    async function loadWeather() {
+      const iconEl = document.getElementById('weatherIcon');
+      const tempEl = document.getElementById('weatherTemp');
+      const descEl = document.getElementById('weatherDesc');
+      const subEl = document.getElementById('weatherSub');
+      const weekEl = document.getElementById('weatherWeek');
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=-33.745&longitude=151.142&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Australia%2FSydney&forecast_days=8';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Weather fetch failed');
+        const data = await res.json();
+
+        const temp = Math.round(data.current.temperature_2m);
+        const [icon, desc] = WEATHER_CODES[data.current.weather_code] || ['🌤', 'mild'];
+        const hi = Math.round(data.daily.temperature_2m_max[0]);
+        const lo = Math.round(data.daily.temperature_2m_min[0]);
+        const rain = data.daily.precipitation_probability_max[0];
+
+        iconEl.textContent = icon;
+        tempEl.textContent = `${temp}°c`;
+        descEl.textContent = desc;
+        subEl.textContent = `h ${hi}° · l ${lo}° · ${rain ?? 0}% rain`;
+
+        weekEl.innerHTML = '';
+        for (let i = 1; i < data.daily.time.length; i++) {
+          const d = new Date(data.daily.time[i] + 'T00:00:00');
+          const dayName = d.toLocaleDateString('en-US', { weekday: 'short' }).toLowerCase();
+          const [dIcon, dDesc] = WEATHER_CODES[data.daily.weather_code[i]] || ['🌤', 'mild'];
+          const dHi = Math.round(data.daily.temperature_2m_max[i]);
+          const dLo = Math.round(data.daily.temperature_2m_min[i]);
+
+          const el = document.createElement('div');
+          el.className = 'weather-day';
+          el.title = `${dayName}: ${dDesc}, ${dHi}°/${dLo}°`;
+          el.innerHTML = `
+            <span>${dayName}</span>
+            <span class="weather-day-icon">${dIcon}</span>
+            <span class="weather-day-hi">${dHi}°</span>
+            <span>${dLo}°</span>
+          `;
+          weekEl.appendChild(el);
+        }
+      } catch (err) {
+        iconEl.textContent = '☁';
+        tempEl.textContent = '--°';
+        descEl.textContent = 'weather unavailable';
+        subEl.textContent = 'pymble';
+        weekEl.innerHTML = '';
+      }
+    }
+
     // Init
+    loadWeather();
+    setInterval(loadWeather, 30 * 60 * 1000);
     fetchEventsForMonth(currentDate.getFullYear(), currentDate.getMonth());
+    fetchUpcomingEvents();
   </script>
 </body>
 </html>
