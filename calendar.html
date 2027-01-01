@@ -191,6 +191,8 @@
     .widget {
       flex: 1 1 0;
       min-width: 260px;
+      display: flex;
+      flex-direction: column;
       background: var(--bg);
       border: 1.5px solid var(--border);
       border-radius: 22px;
@@ -260,12 +262,28 @@
       padding: 12px 12px 8px;
     }
 
+    .month-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
     .month-title {
       font-family: 'Lora', serif;
       font-size: 0.98rem;
       font-weight: 500;
       text-transform: lowercase;
       color: var(--text);
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+
+    .day-subtitle {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: lowercase;
       white-space: nowrap;
     }
 
@@ -310,6 +328,7 @@
 
     /* Calendar Grid */
     .calendar-wrap {
+      margin-top: auto;
       padding: 0 14px 12px;
     }
 
@@ -530,7 +549,10 @@
 
     <!-- Navigation -->
     <div class="nav-bar">
-      <div class="month-title" id="monthTitle"></div>
+      <div class="month-wrap">
+        <div class="month-title" id="monthTitle"></div>
+        <div class="day-subtitle" id="daySubtitle"></div>
+      </div>
       <div class="nav-btns">
         <button class="nav-btn" id="prevBtn" aria-label="Previous month">‹</button>
         <button class="nav-btn" id="todayBtn">today</button>
@@ -551,12 +573,6 @@
         <div>sun</div><div>mon</div><div>tue</div><div>wed</div><div>thu</div><div>fri</div><div>sat</div>
       </div>
       <div class="days" id="daysGrid"></div>
-    </div>
-
-    <!-- Day Details -->
-    <div class="day-detail">
-      <h3 id="detailTitle">select a day</h3>
-      <div class="event-list" id="eventList"></div>
     </div>
     </div>
   </div>
@@ -736,7 +752,7 @@
         setStatus("synced with google calendar");
         const countEl = document.getElementById('eventCount');
         countEl.style.color = '';
-        countEl.textContent = `${items.length} event${items.length === 1 ? '' : 's'}`;
+        countEl.textContent = '';
       } catch (err) {
         setStatus(`couldn't sync (${err.message}) — check web app url`, true);
         const countEl = document.getElementById('eventCount');
@@ -812,39 +828,13 @@
     }
 
     function renderDetails() {
+      const subEl = document.getElementById('daySubtitle');
+      if (!subEl) return;
       const [y, m, d] = selectedKey.split('-').map(Number);
       const dateObj = new Date(y, m - 1, d);
-      document.getElementById('detailTitle').textContent = dateObj.toLocaleDateString('en-AU', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long'
-      }).toLowerCase();
-
-      const list = document.getElementById('eventList');
-      list.innerHTML = '';
-
-      const items = eventsByDate[selectedKey] || [];
-      if (!items.length) {
-        const empty = document.createElement('div');
-        empty.className = 'event-row';
-        empty.style.color = '#8e8599';
-        empty.textContent = 'no events on this day';
-        list.appendChild(empty);
-        return;
-      }
-
-      items.forEach(ev => {
-        const row = document.createElement('div');
-        row.className = 'event-row';
-        const titleEl = document.createElement('span');
-        titleEl.textContent = ev.title;
-        const timeEl = document.createElement('span');
-        timeEl.className = 'event-row-time';
-        timeEl.textContent = ev.time || '';
-        row.appendChild(titleEl);
-        row.appendChild(timeEl);
-        list.appendChild(row);
-      });
+      const weekday = dateObj.toLocaleDateString('en-AU', { weekday: 'long' }).toLowerCase();
+      const dayPadded = String(d).padStart(2, '0');
+      subEl.textContent = `${weekday} ${dayPadded}`;
     }
 
     // Events
