@@ -580,7 +580,7 @@
 
     <!-- Grid -->
     <div class="calendar-wrap">
-      <img class="calendar-banner" src="cinnamoroll.jpg?v=3" alt="" />
+      <img class="calendar-banner" id="cinnaBanner" src="Cinnapics/cinna-01.jpg" alt="" />
       <div class="weekdays">
         <div>sun</div><div>mon</div><div>tue</div><div>wed</div><div>thu</div><div>fri</div><div>sat</div>
       </div>
@@ -868,6 +868,7 @@
     });
 
     document.getElementById('refreshBtn').addEventListener('click', () => {
+      pickRandomCinnaPic();
       fetchEventsForMonth(currentDate.getFullYear(), currentDate.getMonth());
       fetchUpcomingEvents();
     });
@@ -962,7 +963,23 @@
       }
     }
 
+    // ── RANDOM CINNAPICS ──
+    const CINNA_PICS = Array.from({ length: 23 }, (_, i) => `Cinnapics/cinna-${String(i + 1).padStart(2, '0')}.jpg`);
+    let lastCinnaIdx = -1;
+
+    function pickRandomCinnaPic() {
+      const img = document.getElementById('cinnaBanner');
+      if (!img || !CINNA_PICS.length) return;
+      let idx = Math.floor(Math.random() * CINNA_PICS.length);
+      if (CINNA_PICS.length > 1 && idx === lastCinnaIdx) {
+        idx = (idx + 1) % CINNA_PICS.length;
+      }
+      lastCinnaIdx = idx;
+      img.src = CINNA_PICS[idx];
+    }
+
     // Init
+    pickRandomCinnaPic();
     loadWeather();
     setInterval(loadWeather, 30 * 60 * 1000);
     fetchEventsForMonth(currentDate.getFullYear(), currentDate.getMonth());
